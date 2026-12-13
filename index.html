@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f7f7f8">
+  <meta name="description" content="Nova — your personal AI assistant">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="styles.css">
+  <title>Nova — Personal AI</title>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+      <div class="brand"><span class="brand-mark">✦</span><span>Nova</span><span id="modePill" class="mode-pill offline">Offline</span></div>
+      <button class="icon-btn" id="themeBtn" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <aside class="sidebar" id="sidebar">
+      <button class="new-chat" id="newChatBtn">＋ New chat</button>
+      <div class="side-label">YOUR NOVA</div>
+      <button class="side-link" id="memoryBtn">▣ Memory</button>
+      <button class="side-link" id="exportBtn">⇩ Export conversation</button>
+      <div class="side-note">Your saved memories stay on this device in this prototype.</div>
+      <div class="side-bottom">Nova v1.0 · Prototype</div>
+    </aside>
+
+    <main class="main">
+      <section class="chat" id="chat" aria-live="polite">
+        <div class="welcome" id="welcome">
+          <div class="welcome-mark">✦</div>
+          <h1>How can I help?</h1>
+          <p>I'm Nova, your personal AI assistant.</p>
+          <div class="suggestions">
+            <button class="suggestion" data-prompt="Explain photosynthesis in simple words.">Explain a school topic</button>
+            <button class="suggestion" data-prompt="Give me three ideas for a creative project.">Brainstorm ideas</button>
+            <button class="suggestion" data-prompt="Help me make a study plan for this week.">Make a study plan</button>
+          </div>
+        </div>
+      </section>
+      <div class="composer-wrap">
+        <div class="composer">
+          <textarea id="messageInput" rows="1" placeholder="Message Nova..." aria-label="Message Nova"></textarea>
+          <button class="tool-btn" id="voiceBtn" title="Speak" aria-label="Voice input">🎙</button>
+          <button class="send-btn" id="sendBtn" aria-label="Send message">↑</button>
+        </div>
+        <div class="disclaimer">Nova can make mistakes. Check important information.</div>
+      </div>
+    </main>
+  </div>
+
+  <dialog id="memoryDialog">
+    <form method="dialog" class="dialog-head"><h2>Nova's memory</h2><button class="icon-btn">✕</button></form>
+    <p class="muted">Add details you want Nova to remember on this device. Avoid passwords or private information.</p>
+    <textarea id="memoryInput" rows="5" placeholder="For example: I prefer explanations with simple examples."></textarea>
+    <div class="dialog-actions"><button class="secondary-btn" id="clearMemoryBtn" type="button">Clear memory</button><button class="primary-btn" id="saveMemoryBtn" type="button">Save memory</button></div>
+    <p class="tiny" id="memoryStatus"></p>
+  </dialog>
+  <script src="app.js"></script>
+</body>
+</html>
